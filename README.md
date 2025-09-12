@@ -38,4 +38,38 @@ createRoot(document.getElementById("root")).render(
 );
 ```
 
+# Nested Route
+
+To add nested route, we need to use children and <Outlet/> property.
+Here is how we need to update router
+
+```bash
+const router = createBrowserRouter([
+  {
+    path: "/",
+    element: <Home/>,
+    children:[
+      {
+        path: '/about',
+        element: <About/>
+      },
+      {
+        path: '/contact-us',
+        element: <Contact/>
+      }
+    ]
+  },
+]);
+```
+```bash
+const Home = () => {
+  return (
+    <div>
+      <h2>This is the home component.</h2> 
+      <Header/>     
+      <Outlet></Outlet>
+    </div>
+  );
+};
+```
 
